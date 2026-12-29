@@ -1,0 +1,85 @@
+version: v0.4
+project:
+  name: 'Erdős Problem #1100: Erdős–Simonovits Exponential Bounds for Consecutive Coprime Divisors'
+  description: 'Lean 4 formalization of the Erdős–Simonovits exponential bounds (√2 + o(1))^k < g(k) < (2 - c)^k for the maximum count g(k) of consecutive coprime divisor pairs among squarefree integers with k prime factors (Erdős Problem #1100).'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11A25
+  - 11N37
+  - 05A16
+sources:
+- title: 'Some problems and results on additive and multiplicative number theory'
+  authors:
+  - Paul Erdős
+  location: 'Analytic Number Theory (Philadelphia, Pa., 1980), 1981, pp. 171-182 (p. 173); https://www.renyi.hu/~p_erdos/1981-33.pdf'
+  type: paper
+  relationship: formalizes
+  note: 'States the Erdős–Simonovits exponential bounds (√2 + o(1))^k < g(k) < (2 - c)^k for the maximum number g(k) of consecutive coprime divisor pairs of a squarefree integer with k prime factors.'
+- title: 'On some unconventional problems on the divisors of integers'
+  authors:
+  - Paul Erdős
+  - Richard R. Hall
+  location: 'J. Austral. Math. Soc. Ser. A 25 (1978), 479-485; https://www.renyi.hu/~p_erdos/1978-26.pdf'
+  type: paper
+  relationship: references
+  note: 'Introduces the consecutive coprime divisor counting function τ_⊥(n) and its extremal behavior.'
+- title: 'Sur les fonctions arithmétiques liées aux diviseurs consécutifs'
+  authors:
+  - Paul Erdős
+  - Gérald Tenenbaum
+  location: 'J. Number Theory 31 (1989), 285-311; https://www.renyi.hu/~p_erdos/1989-37.pdf'
+  type: paper
+  relationship: references
+  note: 'Subsequent study of τ_⊥(n) and g(k), including improved bounds on g(k).'
+- title: 'google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1100.lean)'
+  location: https://github.com/google-deepmind/formal-conjectures/blob/132b443e49d2bd610a6479894f0ce7ac29a8964d/FormalConjectures/ErdosProblems/1100.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement: Erdos1100.erdos_1100.variants.erdos_simonovits.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/132b443e49d2bd610a6479894f0ce7ac29a8964d/FormalConjectures/ErdosProblems/1100.lean
+  relationship: adapts
+  note: 'Adapted Erdos1100.erdos_1100.variants.erdos_simonovits from upstream commit 132b443e49d2bd610a6479894f0ce7ac29a8964d.'
+- id: PALOMAR-2026-12-04-000050
+  relationship: related
+  note: 'Formalizes a different variant (erdos_1100.variants.eq_omega) from the same upstream file 1100.lean.'
+- id: PALOMAR-2026-12-14-000011
+  relationship: related
+  note: 'Formalizes different variants (erdos_hall, erdos_tenenbaum_g, erdos_tenenbaum_max) from the same upstream file 1100.lean; does not cover erdos_simonovits.'
+status:
+  scope: 'Lean 4 formalization of Erdos1100.erdos_1100.variants.erdos_simonovits from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean intentionally retains the sorry placeholder for comparator statement verification).'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: 'Hong Haomiao directed the project, established the research selection criteria, coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon generated and refined the Lean formalization and assisted with verification under human direction.'
+review:
+  status: agent-reviewed
+  notes: 'Mechanically checked via Lake build, standalone lean -o re-compilation, axiom checks, and two-way upstream/pp.all alignment checks. No independent human review of the mathematical proof is claimed.'
+alignment:
+  namespace: Erdos1100
+  statements:
+  - name: erdos_1100.variants.erdos_simonovits
+    status: exact
+    note: 'Exact match verified against FormalConjectures/ErdosProblems/1100.lean at commit 132b443e49d2bd610a6479894f0ce7ac29a8964d.'
